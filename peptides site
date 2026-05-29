@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Synthetics | Enterprise Reference Catalog</title>
+  <style>
+    /* Modern CSS Reset & Variable Architecture */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary-slate: #0f172a;
+      --clinical-teal: #0d9488;
+      --border-light: #e2e8f0;
+      --bg-light: #f8fafc;
+      --text-main: #334155;
+      --text-dark: #0f172a;
+      --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Mandatory Global Compliance Header */
+    .compliance-banner {
+      background-color: #7f1d1d;
+      color: #fef2f2;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* Corporate Navigation Layout */
+    .main-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-slate);
+      letter-spacing: -0.5px;
+    }
+
+    .brand-logo span {
+      color: var(--clinical-teal);
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--clinical-teal);
+    }
+
+    /* Search & Control Utility Bar */
+    .hero-section {
+      background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(13,148,136,0.95));
+      color: #f8fafc;
+      padding: 42px 40px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      border-radius: 0 0 24px 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.6rem, 3vw, 4rem);
+      line-height: 1.05;
+      margin-bottom: 18px;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-copy p {
+      font-size: 1rem;
+      color: rgba(248,250,252,0.88);
+      max-width: 680px;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-actions .action-button {
+      padding: 14px 22px;
+      font-size: 14px;
+    }
+
+    .hero-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: right;
+      font-size: 0.95rem;
+      color: rgba(248,250,252,0.8);
+    }
+
+    .hero-contact strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .utility-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      padding: 24px 40px;
+    }
+
+    .utility-wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .search-input-container {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-field {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 15px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      outline: none;
+      background-color: var(--bg-light);
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .search-field:focus {
+      border-color: var(--clinical-teal);
+      background-color: #ffffff;
+    }
+
+    .counter-badge {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      background: #f1f5f9;
+      padding: 6px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    /* Layout Grid Infrastructure */
+    .catalog-container {
+      max-width: 1400px;
+      margin: 40px auto;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 40px;
+    }
+
+    /* Sidebar Sorting Sub-panels */
+    .filter-sidebar {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 24px;
+      height: fit-content;
+      position: sticky;
+      top: 120px;
+    }
+
+    .filter-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .category-list {
+      list-style: none;
+    }
+
+    .category-item {
+      padding: 10px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      transition: all 0.2s;
+      color: var(--text-main);
+    }
+
+    .category-item:hover,
+    .category-item.active {
+      background-color: #f1f5f9;
+      color: var(--clinical-teal);
+    }
+
+    /* Interactive Scientific Grid Elements */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(13, 148, 136, 0.18);
+      box-shadow: 0 16px 24px -12px rgba(15, 23, 42, 0.18);
+    }
+
+    /* Laboratory Asset Image Frame */
+    .product-image-frame {
+      background: linear-gradient(135deg, #e2e8f0, #f8fafc);
+      border-radius: 10px;
+      height: 180px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .product-image-frame img {
+      max-height: 100%;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .purity-badge {
+      background-color: #f0fdfa;
+      color: #0f766e;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #ccfbf1;
+    }
+
+    .size-badge {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .product-title {
+      font-size: 18px;
+      color: var(--text-dark);
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .meta-spec {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 4px;
+      font-family: monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .price-section {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-price {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .action-button {
+      background-color: var(--primary-slate);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      min-width: 150px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .action-button:hover {
+      background-color: var(--clinical-teal);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    .footer {
+      max-width: 1400px;
+      margin: 0 auto 40px;
+      padding: 32px 40px;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .footer .footer-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer .footer-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .footer a {
+      color: var(--clinical-teal);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Empty Results Handling styling */
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px;
+      background: #ffffff;
+      border: 1px dashed var(--border-light);
+      border-radius: 8px;
+      font-size: 16px;
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Strict Global Compliance Notice -->
+  <div class="compliance-banner">
+    For peptide formulation development, analytical testing, and human-grade research workflows.
+  </div>
+
+  <!-- Corporate Brand Identity Core -->
+  <header class="main-header">
+    <div class="brand-logo">AURA<span>SYNTHETICS</span></div>
+    <nav class="nav-links">
+      <a href="#">Catalog</a>
+      <a href="#">Specifications</a>
+      <a href="#">Compliance</a>
+      <a href="#">Support</a>
+    </nav>
+  </header>
+
+  <section class="hero-section">
+    <div class="hero-copy">
+      <h1>Reference standards for peptide formulation and human-grade research.</h1>
+      <p>Aura Synthetics delivers a verified catalog of peptide reference materials and human-relevant research standards for analytical, formulation, and compliance workflows.</p>
+      <div class="hero-actions">
+        <button class="action-button">Explore the catalog</button>
+        <button class="action-button">Request a quote</button>
+      </div>
+    </div>
+    <div class="hero-contact">
+      <div><strong>Contact Sales</strong></div>
+      <div>WhatsApp: <a href="https://wa.me/14588368309" target="_blank" rel="noreferrer">+1 (458) 836-8309</a></div>
+      <div>Support line available for peptide formulation development and compliance verification.</div>
+    </div>
+  </section>
+
+  <!-- Search Engine Utility Strip -->
+  <section class="utility-bar">
+    <div class="utility-wrapper">
+      <div class="search-input-container">
+        <input type="text" id="catalog-search" class="search-field"
+          placeholder="Filter references by catalog item name or specific CAS numbers..." oninput="executeSearch()">
+      </div>
+      <div class="counter-badge" id="product-counter">Showing 100 Reference Standards</div>
+    </div>
+  </section>
+
+  <!-- Enterprise Workspace Container -->
+  <main class="catalog-container">
+
+    <!-- Interactive Category Switcher Panels -->
+    <aside class="filter-sidebar">
+      <h3 class="filter-title">Molecular Classes</h3>
+      <ul class="category-list">
+        <li class="category-item active" id="cat-all" onclick="setCategory('all')">All Classifications</li>
+        <li class="category-item" id="cat-Metabolic" onclick="setCategory('Metabolic')">Metabolic & Incretin Targets
+        </li>
+        <li class="category-item" id="cat-Repair" onclick="setCategory('Repair')">Tissue & Cellular Remodeling</li>
+        <li class="category-item" id="cat-Neurological" onclick="setCategory('Neurological')">Neurological Pathways</li>
+        <li class="category-item" id="cat-Diagnostic" onclick="setCategory('Diagnostic')">Diagnostic Standard Assays
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Dynamic Product Content Workspace Grid -->
+    <section class="products-grid" id="catalog-grid">
+      <!-- Dynamically Rendered by Main JavaScript Framework Execution Elements below -->
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-group">
+      <div class="footer-title">Aura Synthetics</div>
+      <div>Premium reference standards for analytical laboratories.</div>
+      <div>Trusted for research, testing, and regulatory review.</div>
+    </div>
+    <div class="footer-group">
+      <div class="footer-title">Contact</div>
+      <div>WhatsApp: <a href="https://wa.me/14588368309" target="_blank" rel="noreferrer">+1 (458) 836-8309</a></div>
+      <div>Email: <a href="mailto:syntheticsaura@gmail.com">syntheticsaura@gmail.com</a></div>
+    </div>
+    <div class="footer-group">
+      <div class="footer-title">Compliance</div>
+      <div>Authorized for formulation development and validation workflows.</div>
+      <div>Consult qualified professionals for human application guidance.</div>
+    </div>
+  </footer>
+
+  <!-- Unified Enterprise Logic Layer & 100 Product Matrix -->
+  <script>
+    // Global App States
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    // Product-specific image queries for more relevant peptide visuals
+    const imageQueryRules = [
+      {
+        pattern: /Tirzepatide|Semaglutide|Retatrutide|Cagrilintide|Liraglutide|Albiglutide|Dulaglutide|GIP|Oxyntomodulin|Glucagon|Pramlintide|Amylin/i,
+        query: 'peptide,vial,metabolic,lab'
+      },
+      {
+        pattern: /BPC-157|Thymosin|GHK-Cu|Palmitoyl Pentapeptide|KPV|ARA-290|CJC-1295|IPAMORELIN|GHRP|Hexarelin|IGF-1|MGF|PEG-MGF/i,
+        query: 'peptide,vial,repair,lab'
+      },
+      {
+        pattern: /NSI-189|Semax|Selank|Cerebrolysin|Epitalon|Pinealon|Oxytocin|Dihexa|Noopept|Triptorelin|Leuprorelin|Goserelin/i,
+        query: 'peptide,brain,neurological,lab'
+      },
+      {
+        pattern: /Melanotan|PT-141|Adipotide|Cardarine|Stenabolic|Ibutamoren|RAD-140|LGD-4033|MK-2866|YK-11|S23|Abarelix|Degarelix|Cetrorelix|Ganirelix|Elagolix/i,
+        query: 'peptide,diagnostic,lab'
+      }
+    ];
+
+    function getImageForItem(item) {
+      const matchedRule = imageQueryRules.find(rule => rule.pattern.test(item.name));
+      const query = matchedRule ? matchedRule.query : `${item.category.toLowerCase()},peptide,lab`;
+      const encoded = encodeURIComponent(query);
+      const signature = encodeURIComponent(item.id);
+      return `https://source.unsplash.com/featured/900x600/?${encoded}&sig=${signature}`;
+    }
+
+    // Definitive Structured 100-Item Inventory Data Matrix
+    const activeInventory = [
+      // --- METABOLIC / INCRETIN BASE ---
+      { id: "SKU-001", name: "Tirzepatide Standard", category: "Metabolic", cas: "2023170-55-2", weight: "4810.52 Da", size: "10mg", purity: "99.4%", price: 340 },
+      { id: "SKU-002", name: "Tirzepatide High-Concentrate", category: "Metabolic", cas: "2023170-55-2", weight: "4810.52 Da", size: "20mg", purity: "99.6%", price: 580 },
+      { id: "SKU-003", name: "Semaglutide Acetate", category: "Metabolic", cas: "910463-68-2", weight: "4113.43 Da", size: "5mg", purity: "99.1%", price: 215 },
+      { id: "SKU-004", name: "Semaglutide Reference Variant", category: "Metabolic", cas: "910463-68-2", weight: "4113.43 Da", size: "10mg", purity: "99.3%", price: 310 },
+      { id: "SKU-005", name: "Retatrutide Research Assay", category: "Metabolic", cas: "2381015-17-3", weight: "5420.12 Da", size: "10mg", purity: "99.5%", price: 420 },
+      { id: "SKU-006", name: "Retatrutide High-Yield", category: "Metabolic", cas: "2381015-17-3", weight: "5420.12 Da", size: "20mg", purity: "99.7%", price: 740 },
+      { id: "SKU-007", name: "Cagrilintide Compound", category: "Metabolic", cas: "1415456-99-3", weight: "4522.10 Da", size: "5mg", purity: "99.2%", price: 285 },
+      { id: "SKU-008", name: "Cagrilintide Bulk Standard", category: "Metabolic", cas: "1415456-99-3", weight: "4522.10 Da", size: "10mg", purity: "99.4%", price: 460 },
+      { id: "SKU-009", name: "Liraglutide Analytics Grade", category: "Metabolic", cas: "204656-20-2", weight: "3751.20 Da", size: "10mg", purity: "99.1%", price: 260 },
+      { id: "SKU-010", name: "Beifuranatide Complex", category: "Metabolic", cas: "2828432-11-4", weight: "4210.80 Da", size: "10mg", purity: "99.0%", price: 390 },
+      { id: "SKU-011", name: "Mazdutide Reference Standard", category: "Metabolic", cas: "2413735-44-7", weight: "4615.30 Da", size: "10mg", purity: "99.4%", price: 440 },
+      { id: "SKU-012", name: "Survodutide Assay Formulation", category: "Metabolic", cas: "2407850-22-9", weight: "4845.50 Da", size: "10mg", purity: "99.3%", price: 490 },
+      { id: "SKU-013", name: "Ecnoglutide Pure Formulation", category: "Metabolic", cas: "2411200-11-5", weight: "4320.90 Da", size: "10mg", purity: "99.1%", price: 380 },
+      { id: "SKU-014", name: "Exenatide Reference Isolate", category: "Metabolic", cas: "141732-76-5", weight: "4186.60 Da", size: "5mg", purity: "99.5%", price: 225 },
+      { id: "SKU-015", name: "Oatide Synthetic Reference", category: "Metabolic", cas: "1802088-00-9", weight: "3980.20 Da", size: "10mg", purity: "99.2%", price: 320 },
+      { id: "SKU-016", name: "Amylin (Human) Analytical Isolate", category: "Metabolic", cas: "122384-88-7", weight: "3903.40 Da", size: "5mg", purity: "98.9%", price: 290 },
+      { id: "SKU-017", name: "Pramlintide Acetate Complex", category: "Metabolic", cas: "196078-30-5", weight: "3951.40 Da", size: "10mg", purity: "99.3%", price: 370 },
+      { id: "SKU-018", name: "Albiglutide Dynamic Variant", category: "Metabolic", cas: "782500-75-8", weight: "72900 Da", size: "20mg", purity: "98.8%", price: 610 },
+      { id: "SKU-019", name: "Dulaglutide Heavy Formulation", category: "Metabolic", cas: "923950-08-7", weight: "59700 Da", size: "20mg", purity: "99.0%", price: 650 },
+      { id: "SKU-020", name: "GIP (Human) Reference Standard", category: "Metabolic", cas: "24208-11-5", weight: "4983.60 Da", size: "10mg", purity: "99.2%", price: 310 },
+      { id: "SKU-021", name: "OXM (Oxyntomodulin) Reference", category: "Metabolic", cas: "62340-29-8", weight: "4421.90 Da", size: "10mg", purity: "99.1%", price: 340 },
+      { id: "SKU-022", name: "Glucagon (Recombinant) Standard", category: "Metabolic", cas: "16941-32-5", weight: "3482.80 Da", size: "5mg", purity: "99.6%", price: 280 },
+      { id: "SKU-023", name: "Tesamorelin Isolate Matrix", category: "Metabolic", cas: "218945-30-7", weight: "5135.90 Da", size: "10mg", purity: "99.4%", price: 240 },
+      { id: "SKU-024", name: "Tesamorelin Enhanced Blend", category: "Metabolic", cas: "218945-30-7", weight: "5135.90 Da", size: "20mg", purity: "99.5%", price: 410 },
+      { id: "SKU-025", name: "Sermorelin Reference Formulation", category: "Metabolic", cas: "86168-78-7", weight: "3357.90 Da", size: "15mg", purity: "99.2%", price: 230 },
+
+      // --- TISSUE & CELLULAR REMODELING ---
+      { id: "SKU-026", name: "BPC-157 Stable Arginate", category: "Repair", cas: "137525-51-0", weight: "1419.54 Da", size: "10mg", purity: "99.6%", price: 245 },
+      { id: "SKU-027", name: "BPC-157 Standard Acetate", category: "Repair", cas: "137525-51-0", weight: "1419.54 Da", size: "10mg", purity: "99.1%", price: 210 },
+      { id: "SKU-028", name: "Thymosin Beta-4 (TB-500)", category: "Repair", cas: "77591-33-4", weight: "4963.44 Da", size: "5mg", purity: "99.3%", price: 220 },
+      { id: "SKU-029", name: "Thymosin Beta-4 Concentrated", category: "Repair", cas: "77591-33-4", weight: "4963.44 Da", size: "10mg", purity: "99.5%", price: 380 },
+      { id: "SKU-030", name: "GHK-Cu Copper Matrix Standard", category: "Repair", cas: "49557-75-7", weight: "340.38 Da", size: "50mg", purity: "99.8%", price: 265 },
+      { id: "SKU-031", name: "GHK-Cu High-Volume Assay", category: "Repair", cas: "49557-75-7", weight: "340.38 Da", size: "100mg", purity: "99.9%", price: 440 },
+      { id: "SKU-032", name: "Palmitoyl Pentapeptide-4 Standard", category: "Repair", cas: "214047-00-4", weight: "578.80 Da", size: "50mg", purity: "99.2%", price: 230 },
+      { id: "SKU-033", name: "KPV Anti-Inflammatory Reference", category: "Repair", cas: "67909-83-5", weight: "383.48 Da", size: "20mg", purity: "99.4%", price: 215 },
+      { id: "SKU-034", name: "ARA-290 Analytical Isolate", category: "Repair", cas: "1202868-43-4", weight: "1286.40 Da", size: "10mg", purity: "99.5%", price: 390 },
+      { id: "SKU-035", name: "ARA-290 High-Concentration Matrix", category: "Repair", cas: "1202868-43-4", weight: "1286.40 Da", size: "25mg", purity: "99.6%", price: 780 },
+      { id: "SKU-036", name: "CJC-1295 with DAC Reference", category: "Repair", cas: "863288-34-0", weight: "3647.28 Da", size: "5mg", purity: "99.1%", price: 240 },
+      { id: "SKU-037", name: "CJC-1295 No DAC (Mod GRF 1-29)", category: "Repair", cas: "863288-34-0", weight: "3367.90 Da", size: "5mg", purity: "99.3%", price: 210 },
+      { id: "SKU-038", name: "IPAMORELIN Reference Formula", category: "Repair", cas: "170851-70-4", weight: "711.89 Da", size: "10mg", purity: "99.4%", price: 225 },
+      { id: "SKU-039", name: "GHRP-2 Analytical Reference", category: "Repair", cas: "158861-67-7", weight: "817.90 Da", size: "10mg", purity: "99.2%", price: 205 },
+      { id: "SKU-040", name: "GHRP-6 Reference Compound", category: "Repair", cas: "87616-84-0", weight: "873.00 Da", size: "10mg", purity: "99.1%", price: 205 },
+      { id: "SKU-041", name: "Hexarelin High-Purity Isolate", category: "Repair", cas: "140703-51-1", weight: "887.00 Da", size: "10mg", purity: "99.5%", price: 240 },
+      { id: "SKU-042", name: "Anamorelin Research Standard", category: "Repair", cas: "249921-19-5", weight: "546.70 Da", size: "10mg", purity: "99.0%", price: 310 },
+      { id: "SKU-043", name: "Macimorelin Analytical Assay", category: "Repair", cas: "820231-57-0", weight: "475.60 Da", size: "10mg", purity: "99.3%", price: 330 },
+      { id: "SKU-044", name: "AOD-9604 Lipolytic Reference", category: "Repair", cas: "221231-10-3", weight: "1815.10 Da", size: "5mg", purity: "99.2%", price: 210 },
+      { id: "SKU-045", name: "AOD-9604 Concentrated Standard", category: "Repair", cas: "221231-10-3", weight: "1815.10 Da", size: "10mg", purity: "99.4%", price: 360 },
+      { id: "SKU-046", name: "Fragment 176-191 Standard Isolate", category: "Repair", cas: "221231-10-3", weight: "1817.10 Da", size: "10mg", purity: "99.1%", price: 220 },
+      { id: "SKU-047", name: "IGF-1 DES Analytical Grade", category: "Repair", cas: "112653-32-4", weight: "6730.20 Da", size: "1mg", purity: "99.5%", price: 295 },
+      { id: "SKU-048", name: "IGF-1 LR3 Long-Chain Standard", category: "Repair", cas: "943092-25-3", weight: "9111.10 Da", size: "1mg", purity: "99.6%", price: 340 },
+      { id: "SKU-049", name: "Mechano Growth Factor (MGF) Standard", category: "Repair", cas: "1202868-43-4", weight: "2840.40 Da", size: "5mg", purity: "99.0%", price: 250 },
+      { id: "SKU-050", name: "PEG-MGF High-Stability Isolate", category: "Repair", cas: "1202868-43-4", weight: "5840.40 Da", size: "5mg", purity: "99.3%", price: 370 },
+
+      // --- NEUROLOGICAL FRAMEWORKS ---
+      { id: "SKU-051", name: "NSI-189 Reference Phosphate", category: "Neurological", cas: "1270138-41-4", weight: "366.46 Da", size: "50mg", purity: "99.5%", price: 295 },
+      { id: "SKU-052", name: "NSI-189 Free Base Evaluation", category: "Neurological", cas: "1270138-41-4", weight: "366.46 Da", size: "100mg", purity: "99.7%", price: 490 },
+      { id: "SKU-053", name: "Semax Standard Reference", category: "Neurological", cas: "80714-61-0", weight: "812.90 Da", size: "10mg", purity: "99.4%", price: 230 },
+      { id: "SKU-054", name: "N-Acetyl Semax Amidate Isolate", category: "Neurological", cas: "80714-61-0", weight: "897.10 Da", size: "10mg", purity: "99.6%", price: 310 },
+      { id: "SKU-055", name: "Selank Analytical Isolate", category: "Neurological", cas: "129954-34-3", weight: "751.90 Da", size: "10mg", purity: "99.2%", price: 220 },
+      { id: "SKU-056", name: "N-Acetyl Selank Amidate Standard", category: "Neurological", cas: "129954-34-3", weight: "836.10 Da", size: "10mg", purity: "99.5%", price: 295 },
+      { id: "SKU-057", name: "Cerebrolysin Technical Extraction", category: "Neurological", cas: "12613-92-6", weight: "Multi-Peptide", size: "50mg", purity: "98.8%", price: 280 },
+      { id: "SKU-058", name: "Epitalon Telomere Reference", category: "Neurological", cas: "307297-39-8", weight: "390.40 Da", size: "10mg", purity: "99.6%", price: 215 },
+      { id: "SKU-059", name: "Epitalon Extended Evaluation Isolate", category: "Neurological", cas: "307297-39-8", weight: "390.40 Da", size: "50mg", purity: "99.8%", price: 540 },
+      { id: "SKU-060", name: "Pinealon Tripeptide Assay", category: "Neurological", cas: "910463-00-1", weight: "375.40 Da", size: "10mg", purity: "99.2%", price: 260 },
+      { id: "SKU-061", name: "Vilon Reference Formulation", category: "Neurological", cas: "881055-11-2", weight: "278.30 Da", size: "20mg", purity: "99.3%", price: 245 },
+      { id: "SKU-062", name: "Dihexa High-Affinity Isolate", category: "Neurological", cas: "1401708-83-5", weight: "507.70 Da", size: "50mg", purity: "99.6%", price: 390 },
+      { id: "SKU-063", name: "Dihexa Large-Scale Analytical Standard", category: "Neurological", cas: "1401708-83-5", weight: "507.70 Da", size: "100mg", purity: "99.7%", price: 680 },
+      { id: "SKU-064", name: "Noopept Analytical Evaluation Grade", category: "Neurological", cas: "157115-85-0", weight: "318.40 Da", size: "100mg", purity: "99.4%", price: 210 },
+      { id: "SKU-065", name: "Oxytocin Reference Standard", category: "Neurological", cas: "50-56-6", weight: "1007.20 Da", size: "10mg", purity: "99.3%", price: 230 },
+      { id: "SKU-066", name: "FGL Loop Peptide Reference", category: "Neurological", cas: "910022-11-4", weight: "1850.20 Da", size: "10mg", purity: "99.1%", price: 420 },
+      { id: "SKU-067", name: "DSIP (Deep Sleep Induced Peptide)", category: "Neurological", cas: "62568-57-4", weight: "848.80 Da", size: "10mg", purity: "99.4%", price: 220 },
+      { id: "SKU-068", name: "Delta-Sleep-Inducing Concentrated", category: "Neurological", cas: "62568-57-4", weight: "848.80 Da", size: "20mg", purity: "99.5%", price: 380 },
+      { id: "SKU-069", name: "Goralatide Reference Isolate", category: "Neurological", cas: "116515-55-1", weight: "419.40 Da", size: "10mg", purity: "99.0%", price: 310 },
+      { id: "SKU-070", name: "Glypromate Reference Complex", category: "Neurological", cas: "142122-11-4", weight: "313.30 Da", size: "25mg", purity: "99.2%", price: 290 },
+      { id: "SKU-071", name: "NA-GHK Formulation Isolate", category: "Neurological", cas: "49557-75-8", weight: "382.40 Da", size: "20mg", purity: "99.4%", price: 275 },
+      { id: "SKU-072", name: "Lecirelin Analytical Verification Grade", category: "Neurological", cas: "61012-19-9", weight: "1209.40 Da", size: "10mg", purity: "99.1%", price: 330 },
+      { id: "SKU-073", name: "Triptorelin Acetate Standard", category: "Neurological", cas: "57773-63-4", weight: "1311.50 Da", size: "5mg", purity: "99.5%", price: 260 },
+      { id: "SKU-074", name: "Leuprorelin Reference Matrix", category: "Neurological", cas: "53714-56-0", weight: "1209.40 Da", size: "5mg", purity: "99.3%", price: 240 },
+      { id: "SKU-075", name: "Goserelin High-Accuracy Standard", category: "Neurological", cas: "65807-02-5", weight: "1269.40 Da", size: "5mg", purity: "99.6%", price: 310 },
+
+      // --- DIAGNOSTIC STANDARD ASSAYS ---
+      { id: "SKU-076", name: "Melanotan II Reference Standard", category: "Diagnostic", cas: "121062-08-6", weight: "1024.20 Da", size: "10mg", purity: "99.5%", price: 210 },
+      { id: "SKU-077", name: "Melanotan II Evaluation Matrix", category: "Diagnostic", cas: "121062-08-6", weight: "1024.20 Da", size: "50mg", purity: "99.7%", price: 680 },
+      { id: "SKU-078", name: "PT-141 (Bremelanotide) Standard", category: "Diagnostic", cas: "189691-06-3", weight: "1025.20 Da", size: "10mg", purity: "99.4%", price: 230 },
+      { id: "SKU-079", name: "PT-141 High-Volume Evaluation Isolate", category: "Diagnostic", cas: "189691-06-3", weight: "1025.20 Da", size: "25mg", purity: "99.6%", price: 440 },
+      { id: "SKU-080", name: "Adipotide Regulatory Target Standard", category: "Diagnostic", cas: "137525-00-1", weight: "2700.20 Da", size: "5mg", purity: "99.1%", price: 340 },
+      { id: "SKU-081", name: "Adipotide High-Concentration Matrix", category: "Diagnostic", cas: "137525-00-1", weight: "2700.20 Da", size: "10mg", purity: "99.3%", price: 590 },
+      { id: "SKU-082", name: "Cardarine (GW501516) Standard Assay", category: "Diagnostic", cas: "317318-70-0", weight: "453.50 Da", size: "50mg", purity: "99.2%", price: 220 },
+      { id: "SKU-083", name: "Stenabolic (SR9009) Reference Assay", category: "Diagnostic", cas: "1379686-30-2", weight: "437.90 Da", size: "50mg", purity: "99.1%", price: 235 },
+      { id: "SKU-084", name: "Ibutamoren (MK-677) Verification Matrix", category: "Diagnostic", cas: "159752-10-0", weight: "528.70 Da", size: "50mg", purity: "99.5%", price: 250 },
+      { id: "SKU-085", name: "RAD-140 Analytical Calibration Isolate", category: "Diagnostic", cas: "1182367-47-0", weight: "393.80 Da", size: "20mg", purity: "99.4%", price: 270 },
+      { id: "SKU-086", name: "LGD-4033 Reference Calibration Isolate", category: "Diagnostic", cas: "1165910-22-4", weight: "338.20 Da", size: "20mg", purity: "99.3%", price: 260 },
+      { id: "SKU-087", name: "MK-2866 Reference Standard Isolate", category: "Diagnostic", cas: "841205-47-8", weight: "389.30 Da", size: "50mg", purity: "99.5%", price: 240 },
+      { id: "SKU-088", name: "YK-11 Analytical Reference Isolate", category: "Diagnostic", cas: "1370003-76-1", weight: "430.50 Da", size: "10mg", purity: "99.0%", price: 310 },
+      { id: "SKU-089", name: "Andarine (S4) Verification Matrix Standard", category: "Diagnostic", cas: "401900-40-1", weight: "441.30 Da", size: "50mg", purity: "99.2%", price: 225 },
+      { id: "SKU-090", name: "S23 Verification Standard Formulation", category: "Diagnostic", cas: "1010396-29-8", weight: "416.80 Da", size: "20mg", purity: "99.4%", price: 290 },
+      { id: "SKU-091", name: "Acethropan Reference Formulation Assay", category: "Diagnostic", cas: "9004-60-8", weight: "4567.20 Da", size: "10mg", purity: "99.1%", price: 380 },
+      { id: "SKU-092", name: "Corticorelin Reference Standard Matrix", category: "Diagnostic", cas: "79805-46-2", weight: "4758.10 Da", size: "1mg", purity: "99.6%", price: 410 },
+      { id: "SKU-093", name: "Sermorelin Acetate Validation Standard", category: "Diagnostic", cas: "86168-78-7", weight: "3357.90 Da", size: "5mg", purity: "99.5%", price: 200 },
+      { id: "SKU-094", name: "Apararenix Analytical Reference Isolate", category: "Diagnostic", cas: "2140231-11-4", weight: "3110.40 Da", size: "10mg", purity: "99.2%", price: 470 },
+      { id: "SKU-095", name: "Teriparatide Diagnostic Isolate Standard", category: "Diagnostic", cas: "52232-67-4", weight: "4117.80 Da", size: "10mg", purity: "99.4%", price: 395 },
+      { id: "SKU-096", name: "Abarelix Synthetic Diagnostic Reference", category: "Diagnostic", cas: "183552-38-7", weight: "1416.10 Da", size: "10mg", purity: "99.3%", price: 420 },
+      { id: "SKU-097", name: "Degarelix High-Purity Reference Matrix", category: "Diagnostic", cas: "214766-78-6", weight: "1631.70 Da", size: "10mg", purity: "99.5%", price: 490 },
+      { id: "SKU-098", name: "Cetrorelix Analytical Reference Standard", category: "Diagnostic", cas: "120287-31-8", weight: "1431.10 Da", size: "5mg", purity: "99.4%", price: 310 },
+      { id: "SKU-099", name: "Ganirelix Acetate Analytical Standard", category: "Diagnostic", cas: "124904-93-4", weight: "1573.90 Da", size: "5mg", purity: "99.6%", price: 360 },
+      { id: "SKU-100", name: "Elagolix High-Purity Calibration Variant", category: "Diagnostic", cas: "651543-22-1", weight: "531.50 Da", size: "50mg", purity: "99.7%", price: 520 }
+    ];
+
+    // Core Rendering Engine Logic
+    function renderCatalog() {
+      const gridContainer = document.getElementById('catalog-grid');
+      const counterBadge = document.getElementById('product-counter');
+      gridContainer.innerHTML = ''; // Clear viewport
+
+      // Process filters iteratively (Category filter + text search filter logic matching concurrently)
+      const filteredCollection = activeInventory.filter(item => {
+        const matchesCategory = (currentCategory === 'all' || item.category === currentCategory);
+
+        const normalizedSearch = searchQuery.toLowerCase();
+        const matchesSearch = item.name.toLowerCase().includes(normalizedSearch) ||
+          item.cas.toLowerCase().includes(normalizedSearch) ||
+          item.id.toLowerCase().includes(normalizedSearch);
+
+        return matchesCategory && matchesSearch;
+      });
+
+      // Handle clean interface display if search query returns 0 matching entities
+      if (filteredCollection.length === 0) {
+        gridContainer.innerHTML = `
+                    <div class="no-results">
+                        No official reference standards match your specified analytical queries. Please verify criteria or contact compliance.
+                    </div>`;
+        counterBadge.textContent = `Showing 0 Results`;
+        return;
+      }
+
+      // Update Global Interactive Metrics Elements
+      counterBadge.textContent = `Showing ${filteredCollection.length} Reference Standards`;
+
+      // Compile Structural Layout
+      filteredCollection.forEach(item => {
+        const imageUrl = getImageForItem(item);
+        const cardHTML = `
+                    <div class="product-card">
+                        <div>
+                            <!-- Integrated Visual Frame Element -->
+                            <div class="product-image-frame">
+                                <img src="${imageUrl}" alt="${item.name}">
+                            </div>
+                            <div class="badge-row">
+                                <span class="purity-badge">${item.purity} Purity</span>
+                                <span class="size-badge">${item.size}</span>
+                            </div>
+                            <h2 class="product-title">${item.name}</h2>
+                            <div class="meta-spec">SKU: ${item.id}</div>
+                            <div class="meta-spec">CAS Reference: ${item.cas}</div>
+                            <div class="meta-spec">Molecular Weight: ${item.weight}</div>
+                        </div>
+                        <div class="price-section">
+                            <div class="product-price">$${item.price}.00</div>
+                            <button class="action-button">Request CoA</button>
+                        </div>
+                    </div>
+                `;
+        gridContainer.innerHTML += cardHTML;
+      });
+    }
+
+    // Sidebar Category Routing Logic Controller
+    function setCategory(targetCategory) {
+      currentCategory = targetCategory;
+
+      // Re-render structural selector elements CSS markers
+      const menuItems = document.querySelectorAll('.category-item');
+      menuItems.forEach(el => el.classList.remove('active'));
+      document.getElementById(`cat-${targetCategory}`).classList.add('active');
+
+      renderCatalog();
+    }
+
+    // Real-Time Query Input Router Elements
+    function executeSearch() {
+      searchQuery = document.getElementById('catalog-search').value;
+      renderCatalog();
+    }
+
+    // Initial App Thread Spin up
+    renderCatalog();
+  </script>
+</body>
+
+</html>
